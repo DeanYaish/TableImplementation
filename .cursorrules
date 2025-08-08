@@ -1,0 +1,120 @@
+# Cursor Rules for Vue.js TypeScript Project
+
+## Project Overview
+
+This is a Vue.js 3 project with TypeScript, Vite, and Cypress for testing.
+
+## Code Style and Standards
+
+### Vue Components
+
+- Use Vue 3 Composition API with `<script setup>` syntax
+- Use TypeScript for all component logic
+- Follow Vue 3 best practices and conventions
+- Use PascalCase for component names
+- Use kebab-case for component file names
+- Always define props with proper TypeScript interfaces
+- Use emit with proper typing
+
+### TypeScript
+
+- Use strict TypeScript configuration
+- Define interfaces for all data structures
+- Use type annotations for function parameters and return types
+- Prefer interfaces over types for object shapes
+- Use generic types where appropriate
+- Never use `any` type - use proper typing instead
+
+### File Organization
+
+- Keep components in `src/components/`
+- Keep views in `src/views/`
+- Keep stores in `src/stores/`
+- Keep assets in `src/assets/`
+- Use index files for clean imports
+- Group related components in subdirectories
+
+### Naming Conventions
+
+- Components: PascalCase (e.g., `UserProfile.vue`)
+- Files: kebab-case (e.g., `user-profile.vue`)
+- Variables: camelCase
+- Constants: UPPER_SNAKE_CASE
+- Functions: camelCase
+- CSS classes: kebab-case
+
+### CSS/Styling
+
+- Use scoped styles in Vue components
+- Prefer CSS custom properties for theming
+- Use BEM methodology for CSS class naming
+- Keep styles modular and reusable
+
+### Testing
+
+- Write unit tests for components using Vitest
+- Write E2E tests using Cypress
+- Test files should be in `__tests__` directories
+- Use descriptive test names
+- Follow AAA pattern (Arrange, Act, Assert)
+
+### Code Quality
+
+- Use ESLint for code linting
+- Use Prettier for code formatting
+- Keep functions small and focused
+- Use meaningful variable and function names
+- Add JSDoc comments for complex functions
+- Handle errors gracefully
+
+### Performance
+
+- Use lazy loading for routes
+- Optimize bundle size
+- Use Vue's built-in performance features
+- Avoid unnecessary re-renders
+- Use computed properties for derived state
+
+### Security
+
+- Sanitize user inputs
+- Use HTTPS in production
+- Follow OWASP guidelines
+- Validate all data
+
+### Git
+
+- Use conventional commit messages
+- Keep commits atomic and focused
+- Write meaningful commit messages
+- Use feature branches for new development
+
+## Dependencies
+
+- Vue 3.x
+- TypeScript
+- Vite
+- Pinia (for state management)
+- Vue Router
+- Vitest (for testing)
+- Cypress (for E2E testing)
+- ESLint
+- Prettier
+
+## Development Workflow
+
+1. Create feature branches from main
+2. Write tests first (TDD approach)
+3. Implement features
+4. Run tests and linting
+5. Create pull requests
+6. Code review
+7. Merge to main
+
+## Common Patterns
+
+- Use composables for reusable logic
+- Use provide/inject for deep component communication
+- Use slots for flexible component composition
+- Use teleport for modals and overlays
+- Use suspense for async components
