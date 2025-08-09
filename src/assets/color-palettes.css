@@ -1,0 +1,410 @@
+/* Dark Mode Color Palettes for Table Component */
+
+/* ===== PALETTE 1: DEEP SPACE (Blue-Gray Theme) ===== */
+.palette-deep-space {
+  /* Primary Colors */
+  --primary-bg: #0f1419;
+  --secondary-bg: #1a1f2e;
+  --tertiary-bg: #252b3d;
+
+  /* Surface Colors */
+  --surface-primary: #1e2332;
+  --surface-secondary: #2a3142;
+  --surface-tertiary: #363d4f;
+
+  /* Text Colors */
+  --text-primary: #e8eaed;
+  --text-secondary: #b8bcc8;
+  --text-tertiary: #8a8f9c;
+  --text-disabled: #5f6368;
+
+  /* Accent Colors */
+  --accent-primary: #4285f4;
+  --accent-secondary: #5a9cf8;
+  --accent-tertiary: #7bb3fa;
+
+  /* Status Colors */
+  --success: #34a853;
+  --warning: #fbbc04;
+  --error: #ea4335;
+  --info: #4285f4;
+
+  /* Border Colors */
+  --border-primary: #3c4043;
+  --border-secondary: #5f6368;
+  --border-tertiary: #80868b;
+
+  /* Hover/Active States */
+  --hover-bg: #2d3748;
+  --active-bg: #4a5568;
+  --selected-bg: #3182ce;
+
+  /* Shadow */
+  --shadow-light: rgba(0, 0, 0, 0.1);
+  --shadow-medium: rgba(0, 0, 0, 0.2);
+  --shadow-heavy: rgba(0, 0, 0, 0.3);
+}
+
+/* ===== PALETTE 2: MIDNIGHT FOREST (Green-Gray Theme) ===== */
+.palette-midnight-forest {
+  /* Primary Colors */
+  --primary-bg: #0a0f0a;
+  --secondary-bg: #1a1f1a;
+  --tertiary-bg: #252a25;
+
+  /* Surface Colors */
+  --surface-primary: #1e231e;
+  --surface-secondary: #2a2f2a;
+  --surface-tertiary: #363b36;
+
+  /* Text Colors */
+  --text-primary: #e8f5e8;
+  --text-secondary: #b8cbb8;
+  --text-tertiary: #8a9a8a;
+  --text-disabled: #5f6b5f;
+
+  /* Accent Colors */
+  --accent-primary: #10b981;
+  --accent-secondary: #34d399;
+  --accent-tertiary: #6ee7b7;
+
+  /* Status Colors */
+  --success: #059669;
+  --warning: #d97706;
+  --error: #dc2626;
+  --info: #0891b2;
+
+  /* Border Colors */
+  --border-primary: #374151;
+  --border-secondary: #4b5563;
+  --border-tertiary: #6b7280;
+
+  /* Hover/Active States */
+  --hover-bg: #1f2937;
+  --active-bg: #374151;
+  --selected-bg: #059669;
+
+  /* Shadow */
+  --shadow-light: rgba(0, 0, 0, 0.1);
+  --shadow-medium: rgba(0, 0, 0, 0.2);
+  --shadow-heavy: rgba(0, 0, 0, 0.3);
+}
+
+/* ===== PALETTE 3: COSMIC PURPLE (Purple-Gray Theme) ===== */
+.palette-cosmic-purple {
+  /* Primary Colors */
+  --primary-bg: #0f0a1a;
+  --secondary-bg: #1a1425;
+  --tertiary-bg: #251e30;
+
+  /* Surface Colors */
+  --surface-primary: #1e1728;
+  --surface-secondary: #2a1f35;
+  --surface-tertiary: #362742;
+
+  /* Text Colors */
+  --text-primary: #f3e8ff;
+  --text-secondary: #ddd6fe;
+  --text-tertiary: #c4b5fd;
+  --text-disabled: #8b5cf6;
+
+  /* Accent Colors */
+  --accent-primary: #8b5cf6;
+  --accent-secondary: #a78bfa;
+  --accent-tertiary: #c4b5fd;
+
+  /* Status Colors */
+  --success: #10b981;
+  --warning: #f59e0b;
+  --error: #ef4444;
+  --info: #3b82f6;
+
+  /* Border Colors */
+  --border-primary: #4c1d95;
+  --border-secondary: #5b21b6;
+  --border-tertiary: #6d28d9;
+
+  /* Hover/Active States */
+  --hover-bg: #2d1b69;
+  --active-bg: #4c1d95;
+  --selected-bg: #7c3aed;
+
+  /* Shadow */
+  --shadow-light: rgba(139, 92, 246, 0.1);
+  --shadow-medium: rgba(139, 92, 246, 0.2);
+  --shadow-heavy: rgba(139, 92, 246, 0.3);
+}
+
+/* ===== PALETTE 4: STEEL GRAY (Neutral Gray Theme) ===== */
+.palette-steel-gray {
+  /* Primary Colors */
+  --primary-bg: #0a0a0a;
+  --secondary-bg: #1a1a1a;
+  --tertiary-bg: #252525;
+
+  /* Surface Colors */
+  --surface-primary: #1e1e1e;
+  --surface-secondary: #2a2a2a;
+  --surface-tertiary: #363636;
+
+  /* Text Colors */
+  --text-primary: #f5f5f5;
+  --text-secondary: #d4d4d4;
+  --text-tertiary: #a3a3a3;
+  --text-disabled: #737373;
+
+  /* Accent Colors */
+  --accent-primary: #6b7280;
+  --accent-secondary: #9ca3af;
+  --accent-tertiary: #d1d5db;
+
+  /* Status Colors */
+  --success: #10b981;
+  --warning: #f59e0b;
+  --error: #ef4444;
+  --info: #3b82f6;
+
+  /* Border Colors */
+  --border-primary: #404040;
+  --border-secondary: #525252;
+  --border-tertiary: #737373;
+
+  /* Hover/Active States */
+  --hover-bg: #262626;
+  --active-bg: #404040;
+  --selected-bg: #525252;
+
+  /* Shadow */
+  --shadow-light: rgba(0, 0, 0, 0.1);
+  --shadow-medium: rgba(0, 0, 0, 0.2);
+  --shadow-heavy: rgba(0, 0, 0, 0.3);
+}
+
+/* ===== PALETTE 5: AMBER NIGHT (Warm Dark Theme) ===== */
+.palette-amber-night {
+  /* Primary Colors */
+  --primary-bg: #1a0f00;
+  --secondary-bg: #2a1f10;
+  --tertiary-bg: #352a15;
+
+  /* Surface Colors */
+  --surface-primary: #231e15;
+  --surface-secondary: #2f2a20;
+  --surface-tertiary: #3b362c;
+
+  /* Text Colors */
+  --text-primary: #fef3c7;
+  --text-secondary: #fde68a;
+  --text-tertiary: #fbbf24;
+  --text-disabled: #d97706;
+
+  /* Accent Colors */
+  --accent-primary: #f59e0b;
+  --accent-secondary: #fbbf24;
+  --accent-tertiary: #fcd34d;
+
+  /* Status Colors */
+  --success: #10b981;
+  --warning: #f59e0b;
+  --error: #ef4444;
+  --info: #3b82f6;
+
+  /* Border Colors */
+  --border-primary: #92400e;
+  --border-secondary: #b45309;
+  --border-tertiary: #d97706;
+
+  /* Hover/Active States */
+  --hover-bg: #451a03;
+  --active-bg: #92400e;
+  --selected-bg: #d97706;
+
+  /* Shadow */
+  --shadow-light: rgba(245, 158, 11, 0.1);
+  --shadow-medium: rgba(245, 158, 11, 0.2);
+  --shadow-heavy: rgba(245, 158, 11, 0.3);
+}
+
+/* ===== PALETTE 6: OCEAN DEPTH (Teal-Blue Theme) ===== */
+.palette-ocean-depth {
+  /* Primary Colors */
+  --primary-bg: #0a1414;
+  --secondary-bg: #1a1f1f;
+  --tertiary-bg: #252a2a;
+
+  /* Surface Colors */
+  --surface-primary: #1e2323;
+  --surface-secondary: #2a2f2f;
+  --surface-tertiary: #363b3b;
+
+  /* Text Colors */
+  --text-primary: #e8f5f5;
+  --text-secondary: #b8cccc;
+  --text-tertiary: #8a9a9a;
+  --text-disabled: #5f6b6b;
+
+  /* Accent Colors */
+  --accent-primary: #14b8a6;
+  --accent-secondary: #2dd4bf;
+  --accent-tertiary: #5eead4;
+
+  /* Status Colors */
+  --success: #059669;
+  --warning: #d97706;
+  --error: #dc2626;
+  --info: #0891b2;
+
+  /* Border Colors */
+  --border-primary: #134e4a;
+  --border-secondary: #115e59;
+  --border-tertiary: #0f766e;
+
+  /* Hover/Active States */
+  --hover-bg: #1f2937;
+  --active-bg: #134e4a;
+  --selected-bg: #0f766e;
+
+  /* Shadow */
+  --shadow-light: rgba(20, 184, 166, 0.1);
+  --shadow-medium: rgba(20, 184, 166, 0.2);
+  --shadow-heavy: rgba(20, 184, 166, 0.3);
+}
+
+/* ===== GLOBAL DARK MODE UTILITIES ===== */
+
+/* Apply palette to body */
+body.dark-mode {
+  background-color: var(--primary-bg);
+  color: var(--text-primary);
+}
+
+/* Table-specific dark mode styles */
+.dark-mode .base-table-container {
+  background-color: var(--surface-primary);
+  color: var(--text-primary);
+}
+
+.dark-mode .base-table {
+  background-color: var(--surface-primary);
+  border: 1px solid var(--border-primary);
+  box-shadow: 0 4px 6px var(--shadow-medium);
+}
+
+.dark-mode .table-header {
+  background-color: var(--surface-secondary);
+  color: var(--text-primary);
+  border-bottom: 2px solid var(--border-primary);
+}
+
+.dark-mode .table-row {
+  background-color: var(--surface-primary);
+  border-bottom: 1px solid var(--border-secondary);
+}
+
+.dark-mode .table-row:hover {
+  background-color: var(--hover-bg);
+}
+
+.dark-mode .table-row.expanded {
+  background-color: var(--selected-bg);
+  color: var(--text-primary);
+}
+
+.dark-mode .child-row {
+  background-color: var(--surface-tertiary);
+  border-left: 3px solid var(--accent-primary);
+}
+
+.dark-mode .table-cell {
+  color: var(--text-primary);
+}
+
+.dark-mode .expand-button {
+  color: var(--text-secondary);
+}
+
+.dark-mode .expand-button:hover {
+  background-color: var(--hover-bg);
+  color: var(--text-primary);
+}
+
+.dark-mode .expand-button.expanded {
+  color: var(--accent-primary);
+}
+
+.dark-mode .pagination-wrapper {
+  background-color: var(--surface-secondary);
+  border-top: 1px solid var(--border-primary);
+}
+
+.dark-mode .pagination-button {
+  background-color: var(--surface-primary);
+  border: 1px solid var(--border-primary);
+  color: var(--text-primary);
+}
+
+.dark-mode .pagination-button:hover:not(:disabled) {
+  background-color: var(--hover-bg);
+  border-color: var(--border-secondary);
+}
+
+.dark-mode .page-button.active {
+  background-color: var(--accent-primary);
+  color: var(--text-primary);
+  border-color: var(--accent-primary);
+}
+
+.dark-mode .page-size-select {
+  background-color: var(--surface-primary);
+  border: 1px solid var(--border-primary);
+  color: var(--text-primary);
+}
+
+/* Status badges */
+.dark-mode .status-badge.active {
+  background-color: var(--success);
+  color: var(--text-primary);
+}
+
+.dark-mode .status-badge.inactive {
+  background-color: var(--error);
+  color: var(--text-primary);
+}
+
+/* Loading and error states */
+.dark-mode .loading-overlay {
+  background-color: rgba(0, 0, 0, 0.8);
+}
+
+.dark-mode .error-state {
+  color: var(--error);
+}
+
+.dark-mode .empty-state {
+  color: var(--text-tertiary);
+}
+
+/* Demo page specific styles */
+.dark-mode .table-demo {
+  background-color: var(--primary-bg);
+}
+
+.dark-mode .demo-controls {
+  background-color: var(--surface-secondary);
+  border: 1px solid var(--border-primary);
+}
+
+.dark-mode .demo-section h2 {
+  color: var(--text-primary);
+  border-bottom: 2px solid var(--border-primary);
+}
+
+.dark-mode .event-log {
+  background-color: var(--surface-secondary);
+  border: 1px solid var(--border-primary);
+}
+
+.dark-mode .log-entries {
+  background-color: var(--surface-primary);
+  border: 1px solid var(--border-primary);
+}

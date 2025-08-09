@@ -474,6 +474,10 @@ function onPageSizeChange(event: Event) {
   position: relative;
   width: 100%;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--surface-primary, white);
+  color: var(--text-primary, #222);
+  border-radius: 8px;
+  overflow: hidden;
 }
 
 .loading-overlay {
@@ -482,7 +486,7 @@ function onPageSizeChange(event: Event) {
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(255, 255, 255, 0.9);
+  background: var(--shadow-heavy, rgba(0, 0, 0, 0.8));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -496,8 +500,8 @@ function onPageSizeChange(event: Event) {
 .spinner {
   width: 40px;
   height: 40px;
-  border: 4px solid #f3f3f3;
-  border-top: 4px solid #3498db;
+  border: 4px solid var(--border-secondary, #f3f3f3);
+  border-top: 4px solid var(--accent-primary, #3498db);
   border-radius: 50%;
   animation: spin 1s linear infinite;
   margin: 0 auto 16px;
@@ -515,7 +519,7 @@ function onPageSizeChange(event: Event) {
 .error-state {
   text-align: center;
   padding: 40px 20px;
-  color: #e74c3c;
+  color: var(--error, #e74c3c);
 }
 
 .error-icon {
@@ -524,17 +528,18 @@ function onPageSizeChange(event: Event) {
 }
 
 .retry-button {
-  background: #3498db;
-  color: white;
+  background: var(--accent-primary, #3498db);
+  color: var(--text-primary, white);
   border: none;
   padding: 8px 16px;
   border-radius: 4px;
   cursor: pointer;
   margin-top: 16px;
+  transition: background-color 0.2s;
 }
 
 .retry-button:hover {
-  background: #2980b9;
+  background: var(--accent-secondary, #2980b9);
 }
 
 .table-wrapper {
@@ -544,36 +549,36 @@ function onPageSizeChange(event: Event) {
 .base-table {
   width: 100%;
   border-collapse: collapse;
-  background: white;
+  background: var(--surface-primary, white);
   border-radius: 8px;
   overflow: hidden;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 6px var(--shadow-medium, rgba(0, 0, 0, 0.1));
 }
 
 .table-row,
 .table-cell {
-  color: #222;
-  background: #fff;
+  color: var(--text-primary, #222);
+  background: var(--surface-primary, #fff);
 }
 
 .table-row.expanded {
-  background: #e3f2fd;
-  color: #222;
+  background: var(--selected-bg, #e3f2fd);
+  color: var(--text-primary, #222);
 }
 
 .child-row {
-  background: #fafbfc;
-  border-left: 3px solid #3498db;
-  color: #222;
+  background: var(--surface-tertiary, #fafbfc);
+  border-left: 3px solid var(--accent-primary, #3498db);
+  color: var(--text-primary, #222);
 }
 
 .table-header {
-  background: #f8f9fa;
+  background: var(--surface-secondary, #f8f9fa);
   padding: 12px 16px;
   text-align: left;
   font-weight: 600;
-  color: #495057;
-  border-bottom: 2px solid #dee2e6;
+  color: var(--text-primary, #495057);
+  border-bottom: 2px solid var(--border-primary, #dee2e6);
   position: relative;
 }
 
@@ -583,12 +588,12 @@ function onPageSizeChange(event: Event) {
 }
 
 .table-header.sortable:hover {
-  background: #e9ecef;
+  background: var(--hover-bg, #e9ecef);
 }
 
 .table-header.sorted {
-  background: #e3f2fd;
-  color: #1976d2;
+  background: var(--selected-bg, #e3f2fd);
+  color: var(--accent-primary, #1976d2);
 }
 
 .header-content {
@@ -608,21 +613,21 @@ function onPageSizeChange(event: Event) {
 }
 
 .table-row {
-  border-bottom: 1px solid #dee2e6;
+  border-bottom: 1px solid var(--border-secondary, #dee2e6);
   transition: background-color 0.2s;
 }
 
 .table-row:hover {
-  background: #f8f9fa;
+  background: var(--hover-bg, #f8f9fa);
 }
 
 .table-row.expanded {
-  background: #e3f2fd;
+  background: var(--selected-bg, #e3f2fd);
 }
 
 .child-row {
-  background: #fafbfc;
-  border-left: 3px solid #3498db;
+  background: var(--surface-tertiary, #fafbfc);
+  border-left: 3px solid var(--accent-primary, #3498db);
 }
 
 .table-cell {
@@ -647,19 +652,19 @@ function onPageSizeChange(event: Event) {
   border: none;
   cursor: pointer;
   font-size: 12px;
-  color: #6c757d;
+  color: var(--text-secondary, #6c757d);
   padding: 4px;
   border-radius: 4px;
   transition: all 0.2s;
 }
 
 .expand-button:hover {
-  background: #e9ecef;
-  color: #495057;
+  background: var(--hover-bg, #e9ecef);
+  color: var(--text-primary, #495057);
 }
 
 .expand-button.expanded {
-  color: #3498db;
+  color: var(--accent-primary, #3498db);
 }
 
 .expand-placeholder {
@@ -691,7 +696,7 @@ function onPageSizeChange(event: Event) {
 .empty-state {
   text-align: center;
   padding: 40px 20px;
-  color: #6c757d;
+  color: var(--text-tertiary, #6c757d);
 }
 
 .empty-content {
@@ -710,12 +715,12 @@ function onPageSizeChange(event: Event) {
   justify-content: space-between;
   align-items: center;
   padding: 16px;
-  background: #f8f9fa;
-  border-top: 1px solid #dee2e6;
+  background: var(--surface-secondary, #f8f9fa);
+  border-top: 1px solid var(--border-primary, #dee2e6);
 }
 
 .pagination-info {
-  color: #6c757d;
+  color: var(--text-secondary, #6c757d);
   font-size: 14px;
 }
 
@@ -726,18 +731,19 @@ function onPageSizeChange(event: Event) {
 }
 
 .pagination-button {
-  background: white;
-  border: 1px solid #dee2e6;
+  background: var(--surface-primary, white);
+  border: 1px solid var(--border-primary, #dee2e6);
   padding: 6px 12px;
   border-radius: 4px;
   cursor: pointer;
   font-size: 14px;
+  color: var(--text-primary, #495057);
   transition: all 0.2s;
 }
 
 .pagination-button:hover:not(:disabled) {
-  background: #e9ecef;
-  border-color: #adb5bd;
+  background: var(--hover-bg, #e9ecef);
+  border-color: var(--border-secondary, #adb5bd);
 }
 
 .pagination-button:disabled {
@@ -751,25 +757,26 @@ function onPageSizeChange(event: Event) {
 }
 
 .page-button {
-  background: white;
-  border: 1px solid #dee2e6;
+  background: var(--surface-primary, white);
+  border: 1px solid var(--border-primary, #dee2e6);
   padding: 6px 10px;
   border-radius: 4px;
   cursor: pointer;
   font-size: 14px;
   min-width: 32px;
+  color: var(--text-primary, #495057);
   transition: all 0.2s;
 }
 
 .page-button:hover {
-  background: #e9ecef;
-  border-color: #adb5bd;
+  background: var(--hover-bg, #e9ecef);
+  border-color: var(--border-secondary, #adb5bd);
 }
 
 .page-button.active {
-  background: #3498db;
-  color: white;
-  border-color: #3498db;
+  background: var(--accent-primary, #3498db);
+  color: var(--text-primary, white);
+  border-color: var(--accent-primary, #3498db);
 }
 
 .page-size-selector {
@@ -777,14 +784,15 @@ function onPageSizeChange(event: Event) {
   align-items: center;
   gap: 8px;
   font-size: 14px;
-  color: #6c757d;
+  color: var(--text-secondary, #6c757d);
 }
 
 .page-size-select {
   padding: 4px 8px;
-  border: 1px solid #dee2e6;
+  border: 1px solid var(--border-primary, #dee2e6);
   border-radius: 4px;
-  background: white;
+  background: var(--surface-primary, white);
+  color: var(--text-primary, #495057);
 }
 
 /* Responsive design */

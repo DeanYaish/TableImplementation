@@ -2,6 +2,9 @@
   <div class="table-demo">
     <h1>BaseTable Component Demo</h1>
 
+    <!-- Color Palette Selector -->
+    <PaletteSelector />
+
     <!-- Demo Controls -->
     <div class="demo-controls">
       <div class="control-group">
@@ -224,6 +227,7 @@
 <script setup lang="ts">
 import { ref, reactive, onMounted, computed, watch } from 'vue'
 import BaseTable from '@/components/BaseTable.vue'
+import PaletteSelector from '@/components/PaletteSelector.vue'
 import { mockApi, type User, type Product } from '@/services/mockApi'
 import type { TableColumn, TableSort, TableRow } from '@/types/table'
 import { isNumber, isString } from '@/types/table'
@@ -737,10 +741,13 @@ onMounted(() => {
   max-width: 1200px;
   margin: 0 auto;
   padding: 20px;
+  background-color: var(--primary-bg, white);
+  color: var(--text-primary, #2c3e50);
+  min-height: 100vh;
 }
 
 h1 {
-  color: #2c3e50;
+  color: var(--text-primary, #2c3e50);
   margin-bottom: 30px;
   text-align: center;
 }
@@ -750,7 +757,8 @@ h1 {
   gap: 20px;
   margin-bottom: 30px;
   padding: 20px;
-  background: #f8f9fa;
+  background: var(--surface-secondary, #f8f9fa);
+  border: 1px solid var(--border-primary, #dee2e6);
   border-radius: 8px;
   flex-wrap: wrap;
 }
@@ -763,14 +771,15 @@ h1 {
 
 .control-group label {
   font-weight: 500;
-  color: #495057;
+  color: var(--text-primary, #495057);
 }
 
 .control-group select {
   padding: 6px 12px;
-  border: 1px solid #dee2e6;
+  border: 1px solid var(--border-primary, #dee2e6);
   border-radius: 4px;
-  background: white;
+  background: var(--surface-primary, white);
+  color: var(--text-primary, #495057);
 }
 
 .demo-section {
@@ -778,10 +787,10 @@ h1 {
 }
 
 .demo-section h2 {
-  color: #495057;
+  color: var(--text-primary, #495057);
   margin-bottom: 20px;
   padding-bottom: 10px;
-  border-bottom: 2px solid #e9ecef;
+  border-bottom: 2px solid var(--border-primary, #e9ecef);
 }
 
 /* Custom cell styles */
@@ -794,23 +803,23 @@ h1 {
 }
 
 .status-badge.active {
-  background: #d4edda;
-  color: #155724;
+  background: var(--success, #d4edda);
+  color: var(--text-primary, #155724);
 }
 
 .status-badge.inactive {
-  background: #f8d7da;
-  color: #721c24;
+  background: var(--error, #f8d7da);
+  color: var(--text-primary, #721c24);
 }
 
 .salary {
   font-weight: 600;
-  color: #28a745;
+  color: var(--success, #28a745);
 }
 
 .price {
   font-weight: 600;
-  color: #007bff;
+  color: var(--accent-primary, #007bff);
 }
 
 .rating {
@@ -820,12 +829,12 @@ h1 {
 }
 
 .stars {
-  color: #ffc107;
+  color: var(--warning, #ffc107);
   font-size: 14px;
 }
 
 .rating-value {
-  color: #6c757d;
+  color: var(--text-secondary, #6c757d);
   font-size: 12px;
 }
 
@@ -834,17 +843,17 @@ h1 {
 }
 
 .stock.low-stock {
-  color: #dc3545;
+  color: var(--error, #dc3545);
 }
 
 .date {
-  color: #6c757d;
+  color: var(--text-secondary, #6c757d);
   font-size: 14px;
 }
 
 .department-badge {
-  background: #e3f2fd;
-  color: #1976d2;
+  background: var(--accent-primary, #e3f2fd);
+  color: var(--text-primary, #1976d2);
   padding: 4px 8px;
   border-radius: 4px;
   font-size: 12px;
@@ -855,20 +864,21 @@ h1 {
 .event-log {
   margin-top: 40px;
   padding: 20px;
-  background: #f8f9fa;
+  background: var(--surface-secondary, #f8f9fa);
+  border: 1px solid var(--border-primary, #dee2e6);
   border-radius: 8px;
 }
 
 .event-log h3 {
-  color: #495057;
+  color: var(--text-primary, #495057);
   margin-bottom: 15px;
 }
 
 .log-entries {
   max-height: 300px;
   overflow-y: auto;
-  background: white;
-  border: 1px solid #dee2e6;
+  background: var(--surface-primary, white);
+  border: 1px solid var(--border-primary, #dee2e6);
   border-radius: 4px;
   padding: 10px;
 }
@@ -877,7 +887,7 @@ h1 {
   display: flex;
   gap: 15px;
   padding: 8px 0;
-  border-bottom: 1px solid #f1f3f4;
+  border-bottom: 1px solid var(--border-secondary, #f1f3f4);
   font-family: 'Courier New', monospace;
   font-size: 12px;
 }
@@ -887,35 +897,36 @@ h1 {
 }
 
 .log-time {
-  color: #6c757d;
+  color: var(--text-secondary, #6c757d);
   min-width: 80px;
 }
 
 .log-event {
-  color: #007bff;
+  color: var(--accent-primary, #007bff);
   font-weight: 500;
   min-width: 120px;
 }
 
 .log-data {
-  color: #495057;
+  color: var(--text-primary, #495057);
   flex: 1;
   word-break: break-all;
 }
 
 .clear-log-btn {
   margin-top: 10px;
-  background: #6c757d;
-  color: white;
+  background: var(--accent-primary, #6c757d);
+  color: var(--text-primary, white);
   border: none;
   padding: 6px 12px;
   border-radius: 4px;
   cursor: pointer;
   font-size: 12px;
+  transition: background-color 0.2s;
 }
 
 .clear-log-btn:hover {
-  background: #5a6268;
+  background: var(--accent-secondary, #5a6268);
 }
 
 /* Responsive design */
