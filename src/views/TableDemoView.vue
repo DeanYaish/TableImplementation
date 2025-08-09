@@ -181,11 +181,20 @@
       <h2>Expandable Rows Demo</h2>
       <BaseTable
         :columns="expandableColumns"
-        :data="expandableData"
+        :data="paginatedExpandableData"
         :sortable="enableSorting"
         :pagination="enablePagination"
         :expandable="true"
-        @sort="handleSort"
+        :page-size="expandablePagination.pageSize"
+        :page-size-options="[2, 3, 5]"
+        :pagination-info="{
+          page: expandablePagination.page,
+          pageSize: expandablePagination.pageSize,
+          total: expandablePagination.total,
+        }"
+        @sort="handleExpandableSort"
+        @page-change="handleExpandablePageChange"
+        @page-size-change="handleExpandablePageSizeChange"
         @row-expand="handleRowExpand"
         @row-collapse="handleRowCollapse"
         @row-click="handleRowClick"
@@ -418,7 +427,95 @@ const expandableData = ref([
       { id: 32, name: 'SMB Sales', manager: 'Grace Lee', employeeCount: 6, department: 'Sales' },
     ],
   },
+  {
+    id: 4,
+    name: 'Marketing Department',
+    manager: 'Sarah Wilson',
+    employeeCount: 10,
+    department: 'Marketing',
+    children: [
+      {
+        id: 41,
+        name: 'Digital Marketing',
+        manager: 'Tom Anderson',
+        employeeCount: 6,
+        department: 'Marketing',
+      },
+      {
+        id: 42,
+        name: 'Content Marketing',
+        manager: 'Lisa Chen',
+        employeeCount: 4,
+        department: 'Marketing',
+      },
+    ],
+  },
+  {
+    id: 5,
+    name: 'HR Department',
+    manager: 'Michael Brown',
+    employeeCount: 6,
+    department: 'HR',
+    children: [
+      {
+        id: 51,
+        name: 'Recruitment',
+        manager: 'Jennifer Davis',
+        employeeCount: 3,
+        department: 'HR',
+      },
+      {
+        id: 52,
+        name: 'Employee Relations',
+        manager: 'Robert Wilson',
+        employeeCount: 3,
+        department: 'HR',
+      },
+    ],
+  },
 ])
+
+// Expandable table state
+const expandablePagination = reactive({ page: 1, pageSize: 3, total: expandableData.value.length })
+const expandableSort = ref<TableSort | null>(null)
+
+// Track expanded rows for pagination calculation
+const expandedRows = ref<Set<string | number>>(new Set())
+
+// Computed paginated expandable data
+const paginatedExpandableData = computed(() => {
+  const data = [...expandableData.value]
+
+  // Apply sorting if provided
+  if (expandableSort.value) {
+    const { key, direction } = expandableSort.value
+    data.sort((a, b) => {
+      const aValue = a[key as keyof typeof a]
+      const bValue = b[key as keyof typeof b]
+      if (typeof aValue === 'string' && typeof bValue === 'string') {
+        return direction === 'asc' ? aValue.localeCompare(bValue) : bValue.localeCompare(aValue)
+      }
+      if (typeof aValue === 'number' && typeof bValue === 'number') {
+        return direction === 'asc' ? aValue - bValue : bValue - aValue
+      }
+      return 0
+    })
+  }
+
+  // Apply pagination to parent rows only
+  const start = (expandablePagination.page - 1) * expandablePagination.pageSize
+  const end = start + expandablePagination.pageSize
+  return data.slice(start, end)
+})
+
+// Update total count to reflect only parent rows (for pagination)
+watch(
+  expandedRows,
+  () => {
+    expandablePagination.total = expandableData.value.length
+  },
+  { immediate: true },
+)
 
 // Column definitions
 const staticColumns: TableColumn[] = [
@@ -594,11 +691,31 @@ const handleRowClick = (row: TableRow) => {
 }
 
 const handleRowExpand = (row: TableRow) => {
+  expandedRows.value.add(row.id)
   addLogEntry('Row expanded', { id: row.id, name: (row.data as Record<string, unknown>).name })
 }
 
 const handleRowCollapse = (row: TableRow) => {
+  expandedRows.value.delete(row.id)
   addLogEntry('Row collapsed', { id: row.id, name: (row.data as Record<string, unknown>).name })
+}
+
+// Expandable table event handlers
+const handleExpandableSort = (sort: TableSort) => {
+  expandableSort.value = sort
+  expandablePagination.page = 1
+  addLogEntry('Expandable sort changed', sort)
+}
+
+const handleExpandablePageChange = (page: number) => {
+  expandablePagination.page = page
+  addLogEntry('Expandable page changed', page)
+}
+
+const handleExpandablePageSizeChange = (pageSize: number) => {
+  expandablePagination.pageSize = pageSize
+  expandablePagination.page = 1
+  addLogEntry('Expandable page size changed', pageSize)
 }
 
 const handleError = (error: string) => {

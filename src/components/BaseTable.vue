@@ -237,7 +237,7 @@
 </template>
 
 <script setup lang="ts" generic="T">
-import { ref, computed, watch, onMounted } from 'vue'
+import { ref, computed, watch, onMounted, toRaw } from 'vue'
 import type {
   TableProps,
   TableEmits,
@@ -369,7 +369,6 @@ const handleRowClick = (row: TableRow<T>) => {
 }
 
 const toggleRow = (row: TableRow<T>) => {
-  debugger
   if (!row.children || row.children.length === 0) return
 
   row.expanded = !row.expanded
@@ -402,13 +401,32 @@ const retryLoad = () => {
 }
 
 const processData = (data: T[]): TableRow<T>[] => {
-  return data.map((item) => ({
-    id: getRowKey(item),
-    data: item as T,
-    expanded: item.expanded ? item.expanded : false,
-    children: item.children ? item.children : [],
-    level: 0,
-  }))
+  const processItem = (item: T, level: number = 0): TableRow<T> => {
+    const rawItem = toRaw(item)
+    const itemId = getRowKey(rawItem)
+
+    // Preserve existing expansion state if this row already exists
+    const existingRow = tableData.value.find((row) => row.id === itemId)
+    const isExpanded = existingRow ? existingRow.expanded : false
+
+    const processedItem: TableRow<T> = {
+      id: itemId,
+      data: rawItem,
+      expanded: isExpanded,
+      level,
+    }
+
+    // Recursively process children if they exist
+    if ((rawItem as any).children && Array.isArray((rawItem as any).children)) {
+      processedItem.children = (rawItem as any).children.map((child: any) =>
+        processItem(child as T, level + 1),
+      )
+    }
+
+    return processedItem
+  }
+
+  return data.map((item) => processItem(item))
 }
 
 // Watchers
